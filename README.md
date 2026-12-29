@@ -8,13 +8,13 @@ This flake downloads binaries directly from Anthropic's distribution servers.
 
 ```bash
 # Run the latest version
-nix run github:ryoppippi/nix-claude-code
+nix run github:x-ryoppippi/nix-claude-code
 
 # Run the stable channel
-nix run 'github:ryoppippi/nix-claude-code#stable'
+nix run 'github:x-ryoppippi/nix-claude-code#stable'
 
 # Run a specific version
-nix run 'github:ryoppippi/nix-claude-code#"2.1.81"'
+nix run 'github:x-ryoppippi/nix-claude-code#"2.1.81"'
 ```
 
 ## Features
@@ -143,10 +143,10 @@ Try Claude Code without installation:
 
 ```bash
 # Run Claude Code directly
-nix run github:ryoppippi/nix-claude-code
+nix run github:x-ryoppippi/nix-claude-code
 
 # Or enter a shell with Claude Code available
-nix shell github:ryoppippi/nix-claude-code
+nix shell github:x-ryoppippi/nix-claude-code
 claude --version
 ```
 
@@ -159,7 +159,7 @@ Add the overlay to your flake inputs:
 ```nix
 {
   inputs = {
-    nix-claude-code.url = "github:ryoppippi/nix-claude-code";
+    nix-claude-code.url = "github:x-ryoppippi/nix-claude-code";
   };
 }
 ```
@@ -172,7 +172,7 @@ Then use `pkgs.claude-code` in your configuration after adding the overlay to yo
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nix-claude-code.url = "github:ryoppippi/nix-claude-code";
+    nix-claude-code.url = "github:x-ryoppippi/nix-claude-code";
   };
 
   outputs = { nixpkgs, nix-claude-code, ... }: {
@@ -202,7 +202,7 @@ The simplest approach - no `allowUnfree` configuration required:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nix-claude-code.url = "github:ryoppippi/nix-claude-code";
+    nix-claude-code.url = "github:x-ryoppippi/nix-claude-code";
   };
 
   outputs = { nixpkgs, nix-claude-code, ... }:
@@ -236,7 +236,7 @@ Use this if you want to reference the package as `pkgs.claude-code`:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nix-claude-code.url = "github:ryoppippi/nix-claude-code";
+    nix-claude-code.url = "github:x-ryoppippi/nix-claude-code";
   };
 
   outputs = { nixpkgs, nix-claude-code, ... }:
@@ -280,7 +280,7 @@ Use Claude Code in a [devenv](https://devenv.sh/) development environment.
 **Add the input using CLI:**
 
 ```bash
-devenv inputs add nix-claude-code github:ryoppippi/nix-claude-code
+devenv inputs add nix-claude-code github:x-ryoppippi/nix-claude-code
 ```
 
 **Or manually in devenv.yaml:**
@@ -288,7 +288,7 @@ devenv inputs add nix-claude-code github:ryoppippi/nix-claude-code
 ```yaml
 inputs:
   nix-claude-code:
-    url: github:ryoppippi/nix-claude-code
+    url: github:x-ryoppippi/nix-claude-code
 ```
 
 **devenv.nix:**
@@ -321,7 +321,7 @@ Use the overlay with home-manager's built-in `programs.claude-code` module:
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager";
-    nix-claude-code.url = "github:ryoppippi/nix-claude-code";
+    nix-claude-code.url = "github:x-ryoppippi/nix-claude-code";
   };
 
   outputs = { nixpkgs, home-manager, nix-claude-code, ... }: {
@@ -347,7 +347,7 @@ Use the overlay with home-manager's built-in `programs.claude-code` module:
 ```nix
 let
   nix-claude-code = import (builtins.fetchTarball {
-    url = "https://github.com/ryoppippi/nix-claude-code/archive/main.tar.gz";
+    url = "https://github.com/x-ryoppippi/nix-claude-code/archive/main.tar.gz";
   });
   pkgs = import <nixpkgs> {
     config.allowUnfreePredicate = pkg: builtins.elem (pkgs.lib.getName pkg) [ "claude" ];
@@ -379,10 +379,10 @@ In addition to per-version attributes, the flake exposes channel aliases that tr
 
 ```bash
 # Latest release
-nix run github:ryoppippi/nix-claude-code#latest
+nix run github:x-ryoppippi/nix-claude-code#latest
 
 # Stable channel
-nix run github:ryoppippi/nix-claude-code#stable
+nix run github:x-ryoppippi/nix-claude-code#stable
 ```
 
 ### FHS-Wrapped Variants (Linux only)
@@ -453,7 +453,7 @@ nix-claude-code.packages.${system}.stable
 
 ```bash
 # Run a specific version directly
-nix run 'github:ryoppippi/nix-claude-code#"2.1.81"'
+nix run 'github:x-ryoppippi/nix-claude-code#"2.1.81"'
 ```
 
 All versions that have been tracked by this repository are available. See the [`versions/`](./versions) directory for available versions.
@@ -558,6 +558,23 @@ Choose **nix-claude-code** if you want faster updates. For other AI/LLM tools (G
 ## Credits
 
 - Claude Code CLI by [Anthropic](https://anthropic.com)
+
+## Sponsors
+
+<p align="center">
+    <a href="https://github.com/sponsors/ryoppippi">
+        <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/x-ryoppippi/.github/main/sponsors/sponsors.dark.svg">
+            <img src="https://raw.githubusercontent.com/x-ryoppippi/.github/main/sponsors/sponsors.svg" alt="Sponsors">
+        </picture>
+    </a>
+</p>
+
+<p align="center">
+    <a href="https://coderabbit.link/ryoppippi">CodeRabbit</a> ·
+    <a href="https://blacksmith.sh">Blacksmith</a> ·
+    <a href="https://github.com/sponsors/ryoppippi">Sponsor ryoppippi</a>
+</p>
 
 ## Licence
 
